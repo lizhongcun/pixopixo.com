@@ -1,6 +1,6 @@
 # Pixopixo Website
 
-Public product and compliance website for the Pixopixo interactive video Android App. Built with Next.js 16, App Router, React, and TypeScript. The site uses plain CSS, system fonts, and no analytics, advertising, cookie, or runtime font scripts.
+Public company, product and support website for Pixopixo, an interactive video platform. Built with Next.js 16, App Router, React, and TypeScript. The site uses plain CSS, system fonts, and no analytics, advertising, cookie, or runtime font scripts.
 
 ## Local development
 
@@ -33,6 +33,8 @@ npm run build
 ## Public routes
 
 - `/`
+- `/about`
+- `/contact`
 - `/privacy`
 - `/terms`
 - `/community-guidelines`

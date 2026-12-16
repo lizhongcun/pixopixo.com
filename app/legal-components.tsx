@@ -1,8 +1,8 @@
 import { verifiedDataInventory } from "@/src/config/data-inventory";
 import { PageShell, LegalHeader } from "./site-shell";
 
-export function LegalPage({ title, intro, eyebrow, children }: { title: string; intro?: string; eyebrow?: string; children: React.ReactNode }) {
-  return <PageShell><article className="legal-wrap"><LegalHeader title={title} intro={intro} eyebrow={eyebrow} /><div className="legal-body">{children}</div></article></PageShell>;
+export function LegalPage({ title, intro, eyebrow, children, showDates = true }: { title: string; showDates?: boolean; intro?: string; eyebrow?: string; children: React.ReactNode }) {
+  return <PageShell><article className="legal-wrap"><LegalHeader title={title} intro={intro} showDates={showDates} eyebrow={eyebrow} /><div className="legal-body">{children}</div></article></PageShell>;
 }
 
 export function DataTable() {

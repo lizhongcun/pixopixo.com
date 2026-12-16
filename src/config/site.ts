@@ -14,7 +14,7 @@ const contactEmail = "pixoai@pixopixo.com";
 export const siteConfig = {
   appName: "Pixopixo",
   wordmark: "PIXOPIXO",
-  legalDeveloperName: REQUIRED,
+  legalDeveloperName: "Jiyue (Beijing) Technology Co., Ltd",
   domain: "https://pixopixo.com",
   supportEmail: contactEmail,
   privacyEmail: contactEmail,
@@ -28,7 +28,7 @@ export const siteConfig = {
   governingLaw: REQUIRED,
   expectedSupportResponseTime: "2 business days",
   expectedDeletionTime: REQUIRED,
-  lastUpdated: "July 20, 2026",
+  lastUpdated: "December 16, 2026",
   effectiveDate: "July 20, 2026",
   features: {
     tap: REQUIRED as VerificationState,

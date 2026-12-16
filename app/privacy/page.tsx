@@ -3,29 +3,58 @@ import Link from "next/link";
 import { DataTable, LegalPage } from "../legal-components";
 import { isEnabled, publicDeveloperName, siteConfig } from "@/src/config/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "Pixopixo Privacy Policy for the Android App and public website.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How Pixopixo handles website visits, support messages and privacy requests.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   const microphone = isEnabled(siteConfig.features.blow);
   const motion = isEnabled(siteConfig.features.shake);
   const media = isEnabled(siteConfig.features.photoVideoPicker);
-  return <LegalPage title="Pixopixo Privacy Policy" intro="This policy explains how Pixopixo handles information when you use the Android App, visit this website, or contact us.">
-    <section><h2>1. Who we are</h2><p>Pixopixo is an interactive video Android application provided by {publicDeveloperName}. References to “Pixopixo,” “we,” “us,” or “our” mean the developer responsible for the App and this website.</p></section>
-    <section><h2>2. Information you provide</h2><p>We receive information you choose to send when you contact support, request privacy assistance, report content, or request deletion. This can include your email address, account identifier, and the details you include in your message. Do not send passwords, government identification, full payment-card details, or information that is not needed to resolve your request.</p>{isEnabled(siteConfig.dataProcessing.authentication) && <p>If account access is enabled in the released App, account information is collected when you create or use an account.</p>}{isEnabled(siteConfig.features.uploads) && <p>If media upload is enabled, we receive only the images, videos, prompts, or related information that you intentionally submit through that feature.</p>}</section>
-    <section><h2>3. Information collected automatically</h2><p>This website’s hosting infrastructure processes standard request data, such as IP address, browser type, requested URL, timestamps, and security logs, to deliver and protect the site. This website does not include advertising pixels, behavioral tracking, heatmaps, or fingerprinting scripts.</p>{isEnabled(siteConfig.dataProcessing.analytics) && <p>The released App uses product analytics as described in the data table below.</p>}{isEnabled(siteConfig.dataProcessing.crashReporting) && <p>The released App processes crash and diagnostic information to identify errors and improve stability.</p>}</section>
-    <section><h2>4. Device permissions</h2><p>Pixopixo requests a device permission in connection with a feature that needs it. You can deny an optional permission; features that do not depend on it remain available.</p>{(microphone || motion || media) ? <ul>{microphone && <li><strong>Microphone:</strong> used for supported microphone-based interactions such as detecting a blow.{isEnabled(siteConfig.features.microphoneOnDeviceOnly) && " The signal is processed on your device and is not stored or uploaded."}</li>}{motion && <li><strong>Motion sensors:</strong> used for supported movement interactions.{isEnabled(siteConfig.features.motionOnDeviceOnly) && " Sensor readings are processed on your device and are not stored or uploaded."}</li>}{media && <li><strong>Photos and videos:</strong> used only when you choose media through an available upload or creation feature.</li>}</ul> : <p>No device-permission claims are included here until they are verified against the released Android build.</p>}</section>
-    <section><h2>5. How we use information</h2><p>We use verified data categories only to provide requested features, operate and secure the service, answer users, investigate reports, comply with law, enforce our terms, and improve reliability. We do not sell personal information.</p></section>
-    <section><h2>6. AI processing and service providers</h2>{isEnabled(siteConfig.dataProcessing.aiProcessing) ? <p>When you choose an AI-assisted feature, the inputs needed to perform your request are sent to the processing providers listed in the data table. They process that information to generate or transform content for the requested feature.</p> : <p>This policy does not identify an active AI-processing provider because none has been verified in the website repository. The provider, inputs, purpose, and retention terms must be added before any AI-assisted feature is represented on the public site.</p>}</section>
-    <section><h2>7. How information is shared</h2><p>Information is shared only with service providers needed to host, secure, communicate, or provide a verified feature; when you intentionally make content public; when required by law; or when necessary to protect users, rights, and service integrity. We do not share personal information for third-party behavioral advertising through this website.</p></section>
-    <section><h2>8. User-generated content and public visibility</h2>{isEnabled(siteConfig.publicUgcEnabled) ? <p>Content you choose to publish, together with the profile information attached to it, can be visible to other users. Drafts and unsubmitted uploads are not public. Review publication controls before posting and do not publish personal information you do not want others to see.</p> : <p>No public user-generated-content claim is made on this website until publishing behavior is verified against the released App. Content sent privately to support is not made public by us.</p>}</section>
-    <section><h2>9. Data retention</h2><p>Each verified category is retained for the period shown below. We keep information only as long as needed for the stated purpose, to resolve disputes, prevent fraud or abuse, maintain security, and meet financial or legal obligations. Release-specific retention periods must be confirmed in the central site configuration before publication.</p></section>
+
+  return <LegalPage
+    title="Pixopixo Privacy Policy"
+    intro={`${publicDeveloperName} operates pixopixo.com. This policy explains how we handle information when you visit this website, email our team or ask us to help with your account.`}
+  >
+    <section>
+      <h2>When you visit this website</h2>
+      <p>You can browse without creating an account. Our hosting provider processes technical information such as your IP address, browser type, the page you requested and the time of the request. This helps deliver pages, troubleshoot problems and protect the site from abuse.</p>
+      <p>The site does not use advertising pixels or behavioral tracking scripts. You do not need to grant camera, microphone or photo access to read these pages.</p>
+    </section>
+    <section>
+      <h2>When you contact us</h2>
+      <p>When you send an email, we receive your email address and the information you include, such as an account identifier, a description of a problem or a screenshot. We use it to reply, investigate reports and handle requests about your data.</p>
+      <p>Include only what we need to understand the issue. Please remove personal details from screenshots and never send passwords, verification codes or payment card numbers.</p>
+    </section>
+    {(microphone || motion || media) && <section>
+      <h2>Device permissions in Pixopixo</h2>
+      <ul>
+        {microphone && <li><strong>Microphone</strong> input allows a video to respond to an action such as blowing.{isEnabled(siteConfig.features.microphoneOnDeviceOnly) && " The signal stays on your device and is not stored or uploaded."}</li>}
+        {motion && <li><strong>Motion sensors</strong> recognize actions such as shaking your device.{isEnabled(siteConfig.features.motionOnDeviceOnly) && " Sensor readings stay on your device and are not stored or uploaded."}</li>}
+        {media && <li><strong>Photo and video access</strong> lets you choose media for an upload or creation tool.</li>}
+      </ul>
+    </section>}
+    {isEnabled(siteConfig.publicUgcEnabled) && <section>
+      <h2>Public content</h2>
+      <p>People may see content and profile information you choose to publish. Review the visibility settings before sharing anything personal.</p>
+    </section>}
+    <section>
+      <h2>Sharing and retention</h2>
+      <p>Our hosting and email providers process information to deliver the website and messages. We may also need to disclose information to comply with a legal obligation or protect people from fraud or abuse. We do not sell personal information.</p>
+      <p>Depending on where you live, our providers may process information outside your country. You can contact us to ask how a particular request is handled.</p>
+      <p>We keep correspondence for as long as needed to resolve the request, address disputes and meet legal obligations. Hosting providers manage technical logs according to their operational and security schedules.</p>
+    </section>
     <DataTable />
-    <section><h2>10. Account and data deletion</h2><p>You can request deletion without reinstalling the App. Visit <Link href="/delete-account">Delete your Pixopixo account</Link> or email <a href={`mailto:${siteConfig.privacyEmail}`}>{siteConfig.privacyEmail}</a>. We ask only for the minimum account identifier needed to locate the correct record. Deletion can be limited where retention is required for security, fraud prevention, financial records, disputes, or law.</p></section>
-    <section><h2>11. Security</h2><p>We use administrative, technical, and organizational measures appropriate to the nature of the information. No internet or storage system can be guaranteed completely secure, so users should avoid sending unnecessary sensitive information.</p></section>
-    <section><h2>12. Children’s privacy</h2><p>Pixopixo’s minimum permitted age must match the target audience declared in Google Play Console. We do not knowingly use this website to collect personal information from a child in violation of applicable law. A parent or guardian who believes a child has provided information can contact us for review and deletion.</p></section>
-    <section><h2>13. International data processing</h2><p>Service providers can process information in countries other than the one where you live. Where required, we use appropriate safeguards for cross-border processing and apply this policy to the information.</p></section>
-    <section><h2>14. Your privacy rights</h2><p>Depending on where you live, you may have rights to access, correct, delete, restrict, or object to processing, obtain a portable copy, or withdraw consent. Contact us to make a request. We may need to verify that the request relates to you using proportionate information.</p></section>
-    <section><h2>15. Changes to this policy</h2><p>We update this page when data practices, released features, providers, or legal requirements change. The effective and last-updated dates at the top identify the current version.</p></section>
-    <section><h2>16. Contact us</h2><p>Developer: {publicDeveloperName}<br />Privacy email: <a href={`mailto:${siteConfig.privacyEmail}`}>{siteConfig.privacyEmail}</a><br />Website: <a href={siteConfig.domain}>{siteConfig.domain}</a></p></section>
+    <section>
+      <h2>Your choices</h2>
+      <p>To ask for a copy, correction or deletion of your information, email <a href={`mailto:${siteConfig.privacyEmail}?subject=Pixopixo%20Privacy%20Request`}>{siteConfig.privacyEmail}</a>. You can also ask us to restrict processing, object to a use of your information or withdraw consent where applicable. We may need to verify your identity before acting on a request.</p>
+      <p>For account removal, follow our <Link href="/delete-account">account deletion instructions</Link>. If you are a parent or guardian concerned about information a child has shared with us, contact us at the same address.</p>
+    </section>
+    <section>
+      <h2>Policy updates and contact</h2>
+      <p>We update this page when our practices change. The date at the top shows the latest revision. For questions about this policy, <Link href="/contact">contact our team</Link> at {publicDeveloperName}.</p>
+    </section>
   </LegalPage>;
 }

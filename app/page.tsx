@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { isEnabled, publicGooglePlayUrl, siteConfig } from "@/src/config/site";
-import { PageShell, PlayLink } from "./site-shell";
+import { isEnabled, publicDeveloperName, siteConfig } from "@/src/config/site";
+import { PageShell } from "./site-shell";
 
 const verifiedActions = [
   isEnabled(siteConfig.features.tap) && "tap",
@@ -37,11 +37,11 @@ const verifiedPermissions = [
 export default function Home() {
   return <PageShell>
     <section className="hero section" aria-labelledby="hero-title"><div className="shell hero-grid">
-      <div className="hero-copy"><p className="eyebrow">Interactive video · Android</p><h1 id="hero-title">THE FUTURE<br />IS <span>PLAYABLE.</span></h1><p className="hero-subtitle">Video you can play.</p><p className="hero-description">{interactionSentence()}</p>
-        <div className="hero-actions"><PlayLink className="button button-primary">Get it on Google Play</PlayLink><Link className="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></Link></div>
-        {!publicGooglePlayUrl && <p className="release-note">The official Google Play link will appear here once the listing is live.</p>}
+      <div className="hero-copy"><p className="eyebrow">Interactive video</p><h1 id="hero-title">THE FUTURE<br />IS <span>PLAYABLE.</span></h1><p className="hero-subtitle">Video you can play.</p><p className="hero-description">{interactionSentence()}</p>
+        <div className="hero-actions"><Link className="button button-primary" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></Link><Link className="text-link" href="/about">About Pixopixo</Link></div>
+        <p className="company-credit">A product of {publicDeveloperName}</p>
       </div>
-      <figure className="brand-hero-visual"><div className="visual-label"><span>JOYSTICK P</span><span>ROUND 04</span></div><div className="icon-stage"><Image src="/brand/pixopixo-app-icon.svg" alt="Pixopixo app icon: a joystick-shaped P with a video play button" width="1024" height="1024" priority /><div className="motion-line motion-line-one" /><div className="motion-line motion-line-two" /><span className="visual-action">PLAY</span></div><figcaption>The Pixopixo Joystick P combines video and interaction in one mark.</figcaption></figure>
+      <figure className="brand-hero-visual"><div className="visual-label"><span>PIXOPIXO</span><span>INTERACTIVE VIDEO</span></div><div className="icon-stage"><Image src="/brand/pixopixo-app-icon.svg" alt="Pixopixo app icon: a joystick-shaped P with a video play button" width="1024" height="1024" priority /><div className="motion-line motion-line-one" /><div className="motion-line motion-line-two" /><span className="visual-action">PLAY</span></div><figcaption>The Pixopixo Joystick P combines video and interaction in one mark.</figcaption></figure>
     </div></section>
 
     <section className="section section-muted" id="how-it-works" aria-labelledby="how-title"><div className="shell">
@@ -50,10 +50,17 @@ export default function Home() {
     </div></section>
 
     <section className="section privacy-section" aria-labelledby="control-title"><div className="shell privacy-grid">
-      <div><p className="eyebrow">Privacy and control</p><h2 id="control-title">You stay<br />in control.</h2><p className="section-lead">Pixopixo describes a permission before a feature requests it. Optional permissions can be denied; features that do not require that permission remain available.</p><div className="policy-links"><Link href="/privacy">Read our Privacy Policy <span>→</span></Link><Link href="/delete-account">Manage or delete your account <span>→</span></Link><Link href="/support">Get support <span>→</span></Link></div></div>
-      {verifiedPermissions.length > 0 && <div className="permission-list">{verifiedPermissions.slice(0, 3).map((permission) => <article key={permission.title}><span aria-hidden="true">●</span><div><h3>{permission.title}</h3><p>{permission.text}</p>{permission.local && <strong>Processed on your device and not stored or uploaded.</strong>}</div></article>)}</div>}
+      <div><p className="eyebrow">Privacy and control</p><h2 id="control-title">You stay<br />in control.</h2><p className="section-lead">Find out what information this site uses, how to request a copy of your data, and where to get help with your account.</p><div className="policy-links"><Link href="/privacy">Read our Privacy Policy <span>→</span></Link><Link href="/delete-account">Manage or delete your account <span>→</span></Link><Link href="/support">Get support <span>→</span></Link></div></div>
+      {verifiedPermissions.length > 0 ? <div className="permission-list">{verifiedPermissions.slice(0, 3).map((permission) => <article key={permission.title}><span aria-hidden="true">●</span><div><h3>{permission.title}</h3><p>{permission.text}</p>{permission.local && <strong>Processed on your device and not stored or uploaded.</strong>}</div></article>)}</div> : (
+        <div className="permission-list">
+          <article><span aria-hidden="true">01</span><div><h3>Browsing this site</h3><p>You can read every page without signing in or granting access to your camera or microphone.</p></div></article>
+          <article><span aria-hidden="true">02</span><div><h3>Contacting support</h3><p>Share only the details we need to understand your request. Keep passwords and verification codes private.</p></div></article>
+        </div>
+      )}
     </div></section>
 
-    <section className="download-section" aria-labelledby="download-title"><div className="shell download-inner"><div><p className="eyebrow">Pixopixo for Android</p><h2 id="download-title">Ready to make<br />video playable?</h2></div><div><PlayLink className="button button-dark">Get it on Google Play</PlayLink>{!publicGooglePlayUrl && <p>Google Play availability will be linked after the public listing is confirmed.</p>}</div></div></section>
+    <section className="contact-section" aria-labelledby="contact-title"><div className="shell contact-inner"><div><p className="eyebrow">Get in touch</p><h2 id="contact-title">Talk to the<br />Pixopixo team.</h2></div>
+      <div><p>For product feedback, business inquiries or questions about Pixopixo, reach out to {publicDeveloperName}.</p>
+        <Link href="/contact" className="button button-primary">Contact us <span aria-hidden="true">→</span></Link></div></div></section>
   </PageShell>;
 }
