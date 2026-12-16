@@ -9,14 +9,16 @@ export const REQUIRED = "REQUIRED" as const;
 
 export type VerificationState = true | false | typeof REQUIRED;
 
+const contactEmail = "pixoai@pixopixo.com";
+
 export const siteConfig = {
   appName: "Pixopixo",
   wordmark: "PIXOPIXO",
   legalDeveloperName: REQUIRED,
   domain: "https://pixopixo.com",
-  supportEmail: "hello@pixopixo.com",
-  privacyEmail: "hello@pixopixo.com",
-  abuseEmail: REQUIRED,
+  supportEmail: contactEmail,
+  privacyEmail: contactEmail,
+  abuseEmail: contactEmail,
   googlePlayUrl: REQUIRED,
   androidPackageId: REQUIRED,
   accountCreationEnabled: REQUIRED as VerificationState,
